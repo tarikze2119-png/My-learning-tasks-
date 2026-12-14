@@ -1,0 +1,105 @@
+### 1. Health Check
+GET http://localhost:8000/api/health
+Accept: application/json
+
+### 2. V1 Health Check
+GET http://localhost:8000/api/v1/health
+Accept: application/json
+
+### 3. Pricing Quote
+GET http://localhost:8000/api/quote
+Accept: application/json
+
+### 4. Menu Filtered by Area & Budget
+GET http://localhost:8000/api/v1/menu?area=Bole&budget=30000
+Accept: application/json
+
+### 5. List Restaurants (with Dishes Eager Loaded & Dish Count)
+GET http://localhost:8000/api/v1/restaurants?include=dishes&per_page=5
+Accept: application/json
+
+### 6. Single Restaurant by Slug
+GET http://localhost:8000/api/v1/restaurants/yod-abyssinia?include=dishes
+Accept: application/json
+
+### 7. Create Restaurant
+POST http://localhost:8000/api/v1/restaurants
+Content-Type: application/json
+Accept: application/json
+
+{
+  "name": "Bole Lounge Deluxe",
+  "slug": "bole-lounge-deluxe",
+  "area": "Bole",
+  "phone": "+251 91 199 8877"
+}
+
+### 8. List Dishes (Filtered by Area & Fasting, Sorted by Price)
+GET http://localhost:8000/api/v1/dishes?area=Bole&fasting=1&sort=price
+Accept: application/json
+
+### 9. Single Dish
+GET http://localhost:8000/api/v1/dishes/1
+Accept: application/json
+
+### 10. Create Dish
+POST http://localhost:8000/api/v1/dishes
+Content-Type: application/json
+Accept: application/json
+
+{
+  "name": "Awaze Special Tibs",
+  "restaurant_id": 1,
+  "price": 38000,
+  "is_fasting": false,
+  "area": "Bole"
+}
+
+### 11. Partial Update Dish (PATCH)
+PATCH http://localhost:8000/api/v1/dishes/1
+Content-Type: application/json
+Accept: application/json
+
+{
+  "price": 48000
+}
+
+### 12. List Nested Restaurant Dishes
+GET http://localhost:8000/api/v1/restaurants/yod-abyssinia/dishes?sort=-price
+Accept: application/json
+
+### 13. Place Valid Order
+POST http://localhost:8000/api/v1/orders
+Content-Type: application/json
+Accept: application/json
+
+{
+  "area": "Bole",
+  "phone": "0911223344",
+  "lines": [
+    { "dish_id": 1, "qty": 1 },
+    { "dish_id": 2, "qty": 2 }
+  ]
+}
+
+### 14. View Placed Order
+GET http://localhost:8000/api/v1/orders/1
+Accept: application/json
+
+### 15. Transition Order Status to Preparing
+PATCH http://localhost:8000/api/v1/orders/1/status
+Content-Type: application/json
+Accept: application/json
+
+{
+  "status": "preparing"
+}
+
+### 16. Transition Order Status to Delivered
+PATCH http://localhost:8000/api/v1/orders/1/status
+Content-Type: application/json
+Accept: application/json
+
+{
+  "status": "delivered"
+}

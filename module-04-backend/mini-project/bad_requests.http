@@ -1,0 +1,163 @@
+### 1. Missing Restaurant Name (Expect 422 VALIDATION_FAILED)
+POST http://localhost:8000/api/v1/restaurants
+Content-Type: application/json
+Accept: application/json
+
+{
+  "slug": "missing-name-restaurant",
+  "area": "Bole",
+  "phone": "0911223344"
+}
+
+### 2. Duplicate Restaurant Slug (Expect 422 VALIDATION_FAILED)
+POST http://localhost:8000/api/v1/restaurants
+Content-Type: application/json
+Accept: application/json
+
+{
+  "name": "Duplicate Yod",
+  "slug": "yod-abyssinia",
+  "area": "Bole",
+  "phone": "0911223344"
+}
+
+### 3. Invalid Restaurant Phone Format (Expect 422 VALIDATION_FAILED)
+POST http://localhost:8000/api/v1/restaurants
+Content-Type: application/json
+Accept: application/json
+
+{
+  "name": "Invalid Phone Eatery",
+  "slug": "invalid-phone-eatery",
+  "area": "Bole",
+  "phone": "123456"
+}
+
+### 4. Invalid Restaurant Delivery Zone (Expect 422 VALIDATION_FAILED)
+POST http://localhost:8000/api/v1/restaurants
+Content-Type: application/json
+Accept: application/json
+
+{
+  "name": "Out of Zone Restaurant",
+  "slug": "out-of-zone-restaurant",
+  "area": "Hawassa",
+  "phone": "0911223344"
+}
+
+### 5. Missing Dish Name (Expect 422 VALIDATION_FAILED)
+POST http://localhost:8000/api/v1/dishes
+Content-Type: application/json
+Accept: application/json
+
+{
+  "restaurant_id": 1,
+  "price": 30000
+}
+
+### 6. Dish Price Below Minimum (Expect 422 VALIDATION_FAILED)
+POST http://localhost:8000/api/v1/dishes
+Content-Type: application/json
+Accept: application/json
+
+{
+  "name": "Free Meal",
+  "restaurant_id": 1,
+  "price": 10
+}
+
+### 7. Non-Existent Restaurant ID on Dish (Expect 422 VALIDATION_FAILED)
+POST http://localhost:8000/api/v1/dishes
+Content-Type: application/json
+Accept: application/json
+
+{
+  "name": "Ghost Restaurant Dish",
+  "restaurant_id": 99999,
+  "price": 25000
+}
+
+### 8. Order with Invalid TeleBirr Phone (Expect 422 VALIDATION_FAILED)
+POST http://localhost:8000/api/v1/orders
+Content-Type: application/json
+Accept: application/json
+
+{
+  "area": "Bole",
+  "phone": "0811223344",
+  "lines": [
+    { "dish_id": 1, "qty": 1 }
+  ]
+}
+
+### 9. Order with Zero or Negative Quantity (Expect 422 VALIDATION_FAILED)
+POST http://localhost:8000/api/v1/orders
+Content-Type: application/json
+Accept: application/json
+
+{
+  "area": "Bole",
+  "phone": "0911223344",
+  "lines": [
+    { "dish_id": 1, "qty": 0 }
+  ]
+}
+
+### 10. Order with Missing Lines Array (Expect 422 VALIDATION_FAILED)
+POST http://localhost:8000/api/v1/orders
+Content-Type: application/json
+Accept: application/json
+
+{
+  "area": "Bole",
+  "phone": "0911223344",
+  "lines": []
+}
+
+### 11. Order with Dishes Across Different Areas (Expect 422 VALIDATION_FAILED via after() hook)
+POST http://localhost:8000/api/v1/orders
+Content-Type: application/json
+Accept: application/json
+
+{
+  "area": "Bole",
+  "phone": "0911223344",
+  "lines": [
+    { "dish_id": 1, "qty": 1 },
+    { "dish_id": 5, "qty": 1 }
+  ]
+}
+
+### 12. Non-existent Dish in Order Lines (Expect 422 VALIDATION_FAILED)
+POST http://localhost:8000/api/v1/orders
+Content-Type: application/json
+Accept: application/json
+
+{
+  "area": "Bole",
+  "phone": "0911223344",
+  "lines": [
+    { "dish_id": 999999, "qty": 1 }
+  ]
+}
+
+### 13. Illegal Order Transition: Cancel a Delivered Order (Expect 409 ILLEGAL_TRANSITION)
+PATCH http://localhost:8000/api/v1/orders/2/status
+Content-Type: application/json
+Accept: application/json
+
+{
+  "status": "cancelled"
+}
+
+### 14. Unknown Dish ID (Expect 404 NOT_FOUND)
+GET http://localhost:8000/api/v1/dishes/999999
+Accept: application/json
+
+### 15. Unknown Route Endpoint (Expect 404 ROUTE_NOT_FOUND)
+GET http://localhost:8000/api/v1/non-existent-endpoint
+Accept: application/json
+
+### 16. Method Not Allowed (Expect 405 METHOD_NOT_ALLOWED)
+POST http://localhost:8000/api/v1/orders/1
+Accept: application/json
